@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Local Data & Staging
+data/
+*.csv
+*.json
+*.parquet
+*.xlsx
+
+# Python & VS Code
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/*
+!.vscode/settings.json
