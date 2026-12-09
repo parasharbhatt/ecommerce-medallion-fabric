@@ -1,0 +1,11 @@
+{
+  "$schema": "https://microsoft.com",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_ecommerce"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "44444444-4444-4444-4444-444444444444"
+  }
+}
