@@ -1,10 +1,12 @@
-# Fabric Notebook Source
+# Fabric notebook source
+
 # METADATA ********************
 
 # META {
 # META   "kernel_info": {
 # META     "name": "synapse_pyspark"
-# META   }
+# META   },
+# META   "dependencies": {}
 # META }
 
 # CELL ********************
@@ -29,7 +31,6 @@ CREATE TABLE IF NOT EXISTS pipeline_audit_log (
 ) USING DELTA
 """)
 
-# Seed initial baseline watermarks if table is empty
 if spark.table("pipeline_watermark").count() == 0:
     spark.sql("""
     INSERT INTO pipeline_watermark VALUES
@@ -38,8 +39,6 @@ if spark.table("pipeline_watermark").count() == 0:
         ('products', TIMESTAMP('2020-01-01 00:00:00')),
         ('clickstream', TIMESTAMP('2020-01-01 00:00:00'))
     """)
-
-spark.table("pipeline_watermark").show(truncate=False)
 
 # METADATA ********************
 

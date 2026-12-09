@@ -1,18 +1,21 @@
-# Fabric Notebook Source
+# Fabric notebook source
+
 # METADATA ********************
 
 # META {
 # META   "kernel_info": {
 # META     "name": "synapse_pyspark"
-# META   }
+# META   },
+# META   "dependencies": {}
 # META }
 
 # CELL ********************
 
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType, DecimalType, TimestampType
-from delta.tables import DeltaTable
+from delta.tables import DeltaTable  # type: ignore
 
 spark = SparkSession.builder.getOrCreate()
 
@@ -37,9 +40,7 @@ def upsert_delta(df, target_table, key_col):
     else:
         df.write.format("delta").mode("overwrite").save(target_path)
 
-# ==========================================
-# 1. ORDERS (Incremental via Watermark)
-# ==========================================
+# 1. ORDERS
 wm_orders = get_watermark("orders")
 orders_schema = StructType([
     StructField("order_id", StringType(), False),
@@ -62,12 +63,9 @@ df_orders_inc = (
 
 if df_orders_inc.count() > 0:
     upsert_delta(df_orders_inc, "silver_orders", "order_id")
-    max_orders_ts = df_orders_inc.agg(F.max("updated_at")).collect()[0][0]
-    update_watermark("orders", max_orders_ts)
+    update_watermark("orders", df_orders_inc.agg(F.max("updated_at")).collect()[0][0])
 
-# ==========================================
-# 2. CUSTOMERS (Incremental via Watermark)
-# ==========================================
+# 2. CUSTOMERS
 wm_cust = get_watermark("customers")
 cust_schema = StructType([
     StructField("customer_id", StringType(), False),
@@ -86,12 +84,9 @@ df_cust_inc = (
 
 if df_cust_inc.count() > 0:
     upsert_delta(df_cust_inc, "silver_customers", "customer_id")
-    max_cust_ts = df_cust_inc.agg(F.max("updated_at")).collect()[0][0]
-    update_watermark("customers", max_cust_ts)
+    update_watermark("customers", df_cust_inc.agg(F.max("updated_at")).collect()[0][0])
 
-# ==========================================
-# 3. PRODUCTS (Incremental via Watermark)
-# ==========================================
+# 3. PRODUCTS
 wm_prod = get_watermark("products")
 prod_schema = StructType([
     StructField("product_id", StringType(), False),
@@ -110,12 +105,9 @@ df_prod_inc = (
 
 if df_prod_inc.count() > 0:
     upsert_delta(df_prod_inc, "silver_products", "product_id")
-    max_prod_ts = df_prod_inc.agg(F.max("updated_at")).collect()[0][0]
-    update_watermark("products", max_prod_ts)
+    update_watermark("products", df_prod_inc.agg(F.max("updated_at")).collect()[0][0])
 
-# ==========================================
-# 4. CLICKSTREAM (Incremental via Watermark)
-# ==========================================
+# 4. CLICKSTREAM
 wm_click = get_watermark("clickstream")
 click_schema = StructType([
     StructField("session_id", StringType(), False),
@@ -133,8 +125,7 @@ df_click_inc = (
 
 if df_click_inc.count() > 0:
     df_click_inc.write.format("delta").mode("append").save("Tables/silver_clickstream")
-    max_click_ts = df_click_inc.agg(F.max("updated_at")).collect()[0][0]
-    update_watermark("clickstream", max_click_ts)
+    update_watermark("clickstream", df_click_inc.agg(F.max("updated_at")).collect()[0][0])
 
 # METADATA ********************
 
