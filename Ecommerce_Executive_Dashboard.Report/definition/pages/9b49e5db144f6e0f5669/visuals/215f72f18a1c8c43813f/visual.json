@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "215f72f18a1c8c43813f",
+  "position": {
+    "x": 674.772569672208,
+    "y": 419.14200573495515,
+    "z": 1005,
+    "height": 198.05611260003374,
+    "width": 409.93009352100006,
+    "tabOrder": 1005
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Revenue YoY Growth"
+                }
+              },
+              "queryRef": "fact_sales.Revenue YoY Growth",
+              "nativeQueryRef": "Revenue YoY Growth"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7801c513e9d3a969dc0b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Revenue YoY Growth"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

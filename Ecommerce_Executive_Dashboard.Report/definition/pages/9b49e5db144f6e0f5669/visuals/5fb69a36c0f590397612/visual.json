@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5fb69a36c0f590397612",
+  "position": {
+    "x": 0,
+    "y": 430.65689600239892,
+    "z": 1002,
+    "height": 186.54122233258991,
+    "width": 327.02288359540455,
+    "tabOrder": 1002
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Total Gross Revenue (GMV)"
+                }
+              },
+              "queryRef": "fact_sales.Total Gross Revenue (GMV)",
+              "nativeQueryRef": "Total Gross Revenue (GMV)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Revenue Prior Year (PY)"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_sales.Total Gross Revenue (GMV)",
+            "id": "field-2f428b2e-f760-993e-9cc6-d489b158437c",
+            "order": 0
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "09c7d070e2e4b1afbda9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Total Gross Revenue (GMV)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

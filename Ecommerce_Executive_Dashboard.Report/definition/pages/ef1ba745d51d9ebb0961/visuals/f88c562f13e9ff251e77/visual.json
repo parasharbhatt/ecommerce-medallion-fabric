@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f88c562f13e9ff251e77",
+  "position": {
+    "x": 683.466902705677,
+    "y": 338.05889811248539,
+    "z": 2,
+    "height": 179.31819812923138,
+    "width": 552.65280734910652,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_customer_ltv"
+                    }
+                  },
+                  "Property": "Average Customer LTV"
+                }
+              },
+              "queryRef": "agg_customer_ltv.Average Customer LTV",
+              "nativeQueryRef": "Average Customer LTV"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "762f7f8e5b8c5be33e05",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "agg_customer_ltv"
+              }
+            },
+            "Property": "Average Customer LTV"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
