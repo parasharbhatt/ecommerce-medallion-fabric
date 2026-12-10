@@ -1,0 +1,38 @@
+table dim_region_security
+	isHidden
+	lineageTag: e77d38de-093f-4a2d-a719-dfd5b1e7566e
+	sourceLineageTag: [dbo].[dim_region_security]
+
+	column user_email
+		dataType: string
+		isHidden
+		lineageTag: 7532ef8b-4c31-4cb1-8aeb-03817233d0cd
+		sourceLineageTag: user_email
+		summarizeBy: none
+		sourceColumn: user_email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		isHidden
+		lineageTag: ff8928e6-fc43-4967-a96c-4e1558956992
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_region_security = entity
+		mode: directLake
+		source
+			entityName: dim_region_security
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ecommerce'
+
+	changedProperty = IsHidden
+

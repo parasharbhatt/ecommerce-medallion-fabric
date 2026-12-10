@@ -1,0 +1,62 @@
+table agg_monthly_mrr
+	lineageTag: 9b34216f-b126-4579-aaa5-7a303b9d9e5d
+	sourceLineageTag: [dbo].[agg_monthly_mrr]
+
+	column year_month
+		dataType: string
+		lineageTag: 83a65e8d-0071-43ae-8ed0-6d690310a26f
+		sourceLineageTag: year_month
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrr
+		dataType: double
+		lineageTag: 300f6b43-d8c8-4de2-ac84-61f80bc49ad8
+		sourceLineageTag: mrr
+		summarizeBy: sum
+		sourceColumn: mrr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 15f8c764-d130-41dc-b3f2-932d7b0dffe1
+		sourceLineageTag: active_customers
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: e19ce24a-c5f1-47be-93d9-9d4e354b68c3
+		sourceLineageTag: completed_orders
+		summarizeBy: sum
+		sourceColumn: completed_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column prev_month_mrr
+		dataType: double
+		lineageTag: 7df2860b-5411-4d5d-a900-a329b50205bc
+		sourceLineageTag: prev_month_mrr
+		summarizeBy: sum
+		sourceColumn: prev_month_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition agg_monthly_mrr = entity
+		mode: directLake
+		source
+			entityName: agg_monthly_mrr
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ecommerce'
+

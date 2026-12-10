@@ -1,0 +1,85 @@
+table agg_customer_ltv
+	lineageTag: c18e2453-52bc-4f10-91df-c3fe9db1256f
+	sourceLineageTag: [dbo].[agg_customer_ltv]
+
+	measure 'Average Customer LTV' = ```
+			AVERAGE(agg_customer_ltv[clv])
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: b47cfc35-8592-4202-926c-b371a6fe377e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Avg Orders per Customer' = ```
+			AVERAGE(agg_customer_ltv[total_orders])
+			
+			```
+		lineageTag: 44ccc946-6e28-41a4-aae7-a70668514742
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_id
+		dataType: string
+		lineageTag: 9cc0b30e-4e1b-439a-adc3-199afc41bff2
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f32ddb9-aa00-4387-ab85-75e8868c073d
+		sourceLineageTag: total_orders
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column clv
+		dataType: double
+		lineageTag: 6e843f73-c75e-4248-8268-24a37cfe5270
+		sourceLineageTag: clv
+		summarizeBy: sum
+		sourceColumn: clv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aov
+		dataType: double
+		lineageTag: ec5143cd-42a3-42c9-8e8a-aa68922c43e7
+		sourceLineageTag: aov
+		summarizeBy: sum
+		sourceColumn: aov
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bdb9d00c-7a61-400f-84e2-2fcefda76897
+		sourceLineageTag: last_purchase_date
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_customer_ltv = entity
+		mode: directLake
+		source
+			entityName: agg_customer_ltv
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ecommerce'
+

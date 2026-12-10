@@ -6,7 +6,18 @@
 # META   "kernel_info": {
 # META     "name": "synapse_pyspark"
 # META   },
-# META   "dependencies": {}
+# META   "dependencies": {
+# META     "lakehouse": {
+# META       "default_lakehouse": "43814c3a-e1a3-48dd-a017-d33e7f50456b",
+# META       "default_lakehouse_name": "lh_ecommerce",
+# META       "default_lakehouse_workspace_id": "9da20902-aede-428b-8b23-1cd7702cbfaa",
+# META       "known_lakehouses": [
+# META         {
+# META           "id": "43814c3a-e1a3-48dd-a017-d33e7f50456b"
+# META         }
+# META       ]
+# META     }
+# META   }
 # META }
 
 # CELL ********************

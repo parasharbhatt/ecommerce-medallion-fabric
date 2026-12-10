@@ -1,0 +1,246 @@
+table fact_sales
+	lineageTag: 02538bbf-e134-4a17-bb8c-4c5363d9fa03
+	sourceLineageTag: [dbo].[fact_sales]
+
+	measure 'Total Gross Revenue (GMV)' = ```
+			CALCULATE(SUM(fact_sales[line_total]), fact_sales[status] = "completed")
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: fcdd9dfb-600c-4ed9-a5c7-58daf15c65ca
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Total Orders' = ```
+			CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[status] = "completed")
+			
+			```
+		formatString: 0
+		lineageTag: ace93220-6a79-48a5-88b6-47e44c9a4019
+
+		changedProperty = Name
+
+	measure 'Average Order Value (AOV)' = ```
+			DIVIDE([Total Gross Revenue (GMV)], [Total Orders], 0)
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: d525c9e1-6b32-4b90-b714-4e9233179edb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Active Customers' = ```
+			CALCULATE(DISTINCTCOUNT(fact_sales[customer_id]), fact_sales[status] = "completed")
+			
+			```
+		formatString: 0
+		lineageTag: 75e894af-5423-439d-a59a-cdb0dd2c2311
+
+		changedProperty = Name
+
+	measure 'Return Rate %' = ```
+			VAR ReturnedOrders = CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[status] = "returned") VAR AllPlacedOrders = CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[status] IN {"completed", "returned"}) RETURN DIVIDE(ReturnedOrders, AllPlacedOrders, 0)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b92afb11-49d8-4c69-9218-43287fea7871
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Revenue YTD' = ```
+			TOTALYTD([Total Gross Revenue (GMV)], dim_date[date_key])
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 197214dd-d525-42e1-af75-89b7b9122727
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Revenue Prior Year (PY)' = ```
+			CALCULATE([Total Gross Revenue (GMV)], SAMEPERIODLASTYEAR(dim_date[date_key]))
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 4a10c760-d72a-431f-a095-1f9fc8c71bfb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Revenue PY YTD' = ```
+			CALCULATE([Revenue YTD], SAMEPERIODLASTYEAR(dim_date[date_key]))
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 4199fdaa-8a13-44ca-93f2-03a22f6a0d95
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Revenue YoY Growth' = ```
+			[Total Gross Revenue (GMV)] - [Revenue Prior Year (PY)]
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: ce0d21a7-c042-461f-a6fe-86843d2f73f5
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Revenue YoY Growth %' = ```
+			DIVIDE([Revenue YoY Growth], [Revenue Prior Year (PY)], 0)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 01b7d7fd-edfd-451b-a4f7-68bf13c5ce3b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Revenue Prior Month (PM)' = ```
+			CALCULATE([Total Gross Revenue (GMV)], PREVIOUSMONTH(dim_date[date_key]))
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 124bf665-32e1-4fa8-98b4-adebd92889bb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	measure 'Revenue MoM Growth %' = ```
+			DIVIDE([Total Gross Revenue (GMV)] - [Revenue Prior Month (PM)], [Revenue Prior Month (PM)], 0)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b3ba019f-8581-4c8d-9e8f-2f43d1ee745f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Revenue Rolling 12 Months (R12M)' = ```
+			CALCULATE([Total Gross Revenue (GMV)], DATESINPERIOD(dim_date[date_key], MAX(dim_date[date_key]), -12, MONTH))
+			
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: be709d8b-ef93-42f4-baf3-c34a1c264b7e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column order_id
+		dataType: string
+		lineageTag: b67a5d35-c8d8-4bc8-a1c2-4562d5b344bb
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: ba5a30f1-d1de-447b-99b6-19ea967e2c74
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 8e552737-d760-4cf5-9604-cd13e4bbbec8
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6d77252a-fab1-407d-9688-9c61cca6c963
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dfff076-4931-4bea-b338-60bf3a8e716c
+		sourceLineageTag: qty
+		summarizeBy: sum
+		sourceColumn: qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: bb10a99f-cf18-4c4a-bd47-2dfd1e29af62
+		sourceLineageTag: price
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column line_total
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: 835c47b3-d0b9-4984-ae87-195dbd12cb95
+		sourceLineageTag: line_total
+		summarizeBy: sum
+		sourceColumn: line_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column status
+		dataType: string
+		lineageTag: 9d52d837-f64a-4aa4-83ad-974efe0ca63e
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ecommerce'
+

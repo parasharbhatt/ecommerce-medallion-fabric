@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_ecommerce_medallion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f06d44cb-392b-80af-4083-4cb9def1bd27"
+  }
+}

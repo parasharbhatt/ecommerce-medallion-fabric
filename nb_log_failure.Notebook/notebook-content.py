@@ -1,0 +1,40 @@
+# Fabric notebook source
+
+# METADATA ********************
+
+# META {
+# META   "kernel_info": {
+# META     "name": "synapse_pyspark"
+# META   },
+# META   "dependencies": {
+# META     "lakehouse": {
+# META       "default_lakehouse": "43814c3a-e1a3-48dd-a017-d33e7f50456b",
+# META       "default_lakehouse_name": "lh_ecommerce",
+# META       "default_lakehouse_workspace_id": "9da20902-aede-428b-8b23-1cd7702cbfaa",
+# META       "known_lakehouses": [
+# META         {
+# META           "id": "43814c3a-e1a3-48dd-a017-d33e7f50456b"
+# META         }
+# META       ]
+# META     }
+# META   }
+# META }
+
+# CELL ********************
+
+# Welcome to your new notebook
+# Type here in the cell editor to add code!
+
+
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.getOrCreate()
+spark.sql("INSERT INTO pipeline_audit_log VALUES (CURRENT_TIMESTAMP, 'pl_master_medallion', 'FAILED', 'Silver transformation failed')")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }

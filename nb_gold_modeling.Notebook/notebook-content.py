@@ -6,7 +6,18 @@
 # META   "kernel_info": {
 # META     "name": "synapse_pyspark"
 # META   },
-# META   "dependencies": {}
+# META   "dependencies": {
+# META     "lakehouse": {
+# META       "default_lakehouse": "43814c3a-e1a3-48dd-a017-d33e7f50456b",
+# META       "default_lakehouse_name": "lh_ecommerce",
+# META       "default_lakehouse_workspace_id": "9da20902-aede-428b-8b23-1cd7702cbfaa",
+# META       "known_lakehouses": [
+# META         {
+# META           "id": "43814c3a-e1a3-48dd-a017-d33e7f50456b"
+# META         }
+# META       ]
+# META     }
+# META   }
 # META }
 
 # CELL ********************
@@ -35,7 +46,7 @@ dim_date = (
     .withColumn("year_month_sort", F.year("date_key") * 100 + F.month("date_key"))
     .withColumn("day_of_week", F.dayofweek("date_key"))
 )
-dim_date.write.format("delta").mode("overwrite").save("Tables/dim_date")
+dim_date.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("dim_date")
 
 # 2. Customer Dimension
 unknown_cust = spark.createDataFrame(
@@ -43,26 +54,26 @@ unknown_cust = spark.createDataFrame(
     ["customer_id", "customer_name", "region", "tier"]
 )
 dim_customer = customers.select("customer_id", "customer_name", "region", "tier").unionByName(unknown_cust).dropDuplicates(["customer_id"])
-dim_customer.write.format("delta").mode("overwrite").save("Tables/dim_customer")
+dim_customer.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("dim_customer")
 
 # 3. Product Dimension
 dim_product = products.select("product_id", "product_name", "category", "unit_price")
-dim_product.write.format("delta").mode("overwrite").save("Tables/dim_product")
+dim_product.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("dim_product")
 
 # 4. Dynamic Row-Level Security (RLS) Mapping Table
 rls_rows = [
-    ("na_manager@contoso.com", "North America"),
-    ("eu_manager@contoso.com", "Europe"),
-    ("apac_manager@contoso.com", "Asia Pacific"),
-    ("latam_manager@contoso.com", "Latin America"),
-    ("admin@contoso.com", "North America"),
-    ("admin@contoso.com", "Europe"),
-    ("admin@contoso.com", "Asia Pacific"),
-    ("admin@contoso.com", "Latin America"),
-    ("admin@contoso.com", "Unknown")
+    ("pbtest1@1ywtfv.onmicrosoft.com", "North America"),
+    ("PradeepG@1ywtfv.onmicrosoft.com", "Europe"),
+    ("AdeleV@1ywtfv.onmicrosoft.com", "Asia Pacific"),
+    ("AlexW@1ywtfv.onmicrosoft.com", "Latin America"),
+    ("parasharbhatt@1ywtfv.onmicrosoft.com", "North America"),
+    ("parasharbhatt@1ywtfv.onmicrosoft.com", "Europe"),
+    ("parasharbhatt@1ywtfv.onmicrosoft.com", "Asia Pacific"),
+    ("parasharbhatt@1ywtfv.onmicrosoft.com", "Latin America"),
+    ("parasharbhatt@1ywtfv.onmicrosoft.com", "Unknown")
 ]
 dim_region_security = spark.createDataFrame(rls_rows, ["user_email", "region"])
-dim_region_security.write.format("delta").mode("overwrite").save("Tables/dim_region_security")
+dim_region_security.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("dim_region_security")
 
 # 5. Fact Sales
 fact_sales = orders.select(
@@ -75,7 +86,7 @@ fact_sales = orders.select(
     "line_total",
     "status"
 )
-fact_sales.write.format("delta").mode("overwrite").save("Tables/fact_sales")
+fact_sales.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("fact_sales")
 
 # 6. Pre-Aggregated KPI Tables (CLV & MRR)
 completed = fact_sales.filter(F.col("status") == "completed")
@@ -86,7 +97,7 @@ agg_customer_ltv = completed.groupBy("customer_id").agg(
     F.avg("line_total").alias("aov"),
     F.max("date_key").alias("last_purchase_date")
 )
-agg_customer_ltv.write.format("delta").mode("overwrite").save("Tables/agg_customer_ltv")
+agg_customer_ltv.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("agg_customer_ltv")
 
 mrr_monthly = (
     completed.withColumn("year_month", F.date_format("date_key", "yyyy-MM"))
@@ -98,11 +109,12 @@ mrr_monthly = (
     )
 )
 agg_monthly_mrr = mrr_monthly.withColumn("prev_month_mrr", F.lag("mrr").over(Window.orderBy("year_month")))
-agg_monthly_mrr.write.format("delta").mode("overwrite").save("Tables/agg_monthly_mrr")
+agg_monthly_mrr.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("agg_monthly_mrr")
 
-# 7. Optimize Gold Delta Tables
+# 7. Optimize Gold Delta Tables via Direct OneLake Path
 for tbl in ["dim_date", "dim_customer", "dim_product", "dim_region_security", "fact_sales", "agg_customer_ltv", "agg_monthly_mrr"]:
-    spark.sql(f"OPTIMIZE {tbl}")
+    spark.sql(f"OPTIMIZE delta.`Tables/{tbl}`")
+
 
 # METADATA ********************
 

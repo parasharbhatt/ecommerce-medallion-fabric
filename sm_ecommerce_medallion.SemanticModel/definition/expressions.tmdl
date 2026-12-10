@@ -1,0 +1,11 @@
+expression 'DirectLake - lh_ecommerce' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/9da20902-aede-428b-8b23-1cd7702cbfaa/43814c3a-e1a3-48dd-a017-d33e7f50456b", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 3af9ef5a-45ec-4d6f-9af8-8e904aeed2d9
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[pipeline_watermark]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[pipeline_audit_log]"}},"objectType":"Table"}]
+
